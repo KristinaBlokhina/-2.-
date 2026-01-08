@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  process-manager:
+    build: .
+    container_name: process-manager
+    stdin_open: true
+    tty: true
+    volumes:
+      - process_data:/app/data
+    command: sh -c "./process_manager"
+
+volumes:
+  process_data:
